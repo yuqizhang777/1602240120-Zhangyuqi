@@ -1,0 +1,8 @@
+.home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15rpx;margin:27rpx 0}.home-grid button{display:flex;flex-direction:column;align-items:center;gap:14rpx;background:#fff;padding:25rpx 8rpx;border:1rpx solid #dfe8e6;border-radius:22rpx;font-size:23rpx}.home-grid image{width:42rpx;height:42rpx}.next-card{border-top:5rpx solid #679ca9}.next-date{font-size:36rpx;color:#28637c;margin-bottom:18rpx}.next-date text{font-size:28rpx;margin-left:10rpx}.home-reminder{display:flex;justify-content:space-between;align-items:center;background:#f1eadb;border:1rpx solid #e6d8bd;padding:26rpx 29rpx;border-radius:23rpx}.home-reminder .subtitle{font-size:28rpx;color:#846b3c}.home-money{display:flex;justify-content:space-between;gap:25rpx;margin-top:29rpx}.home-money .price{font-size:40rpx}.safety-note{padding:0 8rpx;line-height:1.9}
+
+.page .home-grid button {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}

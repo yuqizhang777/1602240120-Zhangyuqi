@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/care/care",
+    "pages/inbox/inbox",
+    "pages/profile/profile",
+    "pages/appointments/appointments",
+    "pages/booking/booking",
+    "pages/detail/detail",
+    "pages/fees/fees",
+    "pages/service/service",
+    "pages/requests/requests",
+    "pages/clinics/clinics",
+    "pages/documents/documents"
+  ],
+  "window": {
+    "navigationBarTitleText": "云栖口腔",
+    "navigationBarBackgroundColor": "#f3f5f4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f5f4",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7c939b",
+    "selectedColor": "#236580",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/home-muted.png",
+        "selectedIconPath": "assets/home.png"
+      },
+      {
+        "pagePath": "pages/care/care",
+        "text": "诊疗",
+        "iconPath": "assets/care-muted.png",
+        "selectedIconPath": "assets/care.png"
+      },
+      {
+        "pagePath": "pages/inbox/inbox",
+        "text": "提醒",
+        "iconPath": "assets/inbox-muted.png",
+        "selectedIconPath": "assets/inbox.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/profile-muted.png",
+        "selectedIconPath": "assets/profile.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

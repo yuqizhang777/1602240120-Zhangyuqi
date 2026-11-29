@@ -1,0 +1,105 @@
+<view class="page booking-page">
+  <view wx:if="{{success}}" class="success-scene">
+    <view class="success-icon">✓</view>
+    <view class="eyebrow">APPOINTMENT REQUEST</view>
+    <view class="success-title">申请已提交</view>
+    <view class="success-subtitle">等待门诊确认</view>
+    <text class="success-note">门诊将核对医生、诊室与就诊安排。请在“我的预约”查看确认结果。</text>
+    <view class="card success-summary" wx:if="{{submittedSummary}}">
+      <view class="summary-time">{{submittedSummary.date}}</view>
+      <view class="summary-line"><text>就诊人</text><text>{{submittedSummary.patientName}}</text></view>
+      <view class="summary-line"><text>门诊</text><text>{{submittedSummary.clinicName}}</text></view>
+      <view class="summary-line"><text>医生</text><text>{{submittedSummary.doctorName}}</text></view>
+      <view class="summary-line"><text>项目</text><text>{{submittedSummary.serviceName}}</text></view>
+      <view class="summary-line"><text>时段</text><text>{{submittedSummary.time}}</text></view>
+      <view class="success-status"><text class="badge badge-warn">待门诊确认</text></view>
+    </view>
+    <button class="primary" bindtap="openResult" wx:if="{{resultId}}">查看本次申请</button>
+    <button class="success-secondary" bindtap="openAppointments">返回我的预约</button>
+  </view>
+
+  <block wx:else>
+    <view class="booking-header">
+      <view class="eyebrow">YUNQI · 预约就诊</view>
+      <view class="booking-title"><view>为下一次就诊，</view><view>留好时间。</view></view>
+      <text class="muted small">选择合适的医生与时段，由门诊确认安排。</text>
+    </view>
+    <view wx:if="{{loading}}" class="loading">正在读取就诊信息…</view>
+    <view wx:elif="{{loadError}}" class="card">
+      <view class="error">{{loadError}}</view>
+      <button wx:if="{{existingAppointmentId}}" class="primary" bindtap="openExisting">查看已有预约</button>
+      <button wx:else class="secondary" bindtap="load">重新读取</button>
+    </view>
+    <block wx:else>
+      <view wx:if="{{patient}}" class="patient-context">
+        <view class="patient-symbol">人</view>
+        <view class="patient-copy"><text class="small muted">当前就诊人</text><view class="patient-name">{{patient.name}}</view></view>
+        <text class="patient-number">{{patient.number}}</text>
+      </view>
+      <view wx:if="{{stageLocked}}" class="stage-notice">
+        <view class="stage-tag">疗程复诊</view>
+        <view class="stage-title">{{stageTitle}}</view>
+        <text class="stage-plan">{{planTitle}}</text>
+        <text class="stage-note">医生、门诊和预约项目已按本阶段安排；门诊将进一步核实阶段条件。</text>
+      </view>
+      <view wx:if="{{error && !slotError}}" class="error">{{error}}</view>
+      <form bindsubmit="submit">
+        <view class="card booking-card">
+          <view class="booking-section-head"><text class="step-number">01</text><view class="section-title">选择就诊安排</view></view>
+          <view class="field">
+            <text class="label">就诊门诊</text>
+            <picker range="{{clinics}}" range-key="name" value="{{clinicIndex}}" bindchange="changeClinic" disabled="{{stageLocked || submitting || pendingRetry}}">
+              <view class="booking-picker {{stageLocked ? 'locked-picker' : ''}}"><text>{{clinic.name}}</text><text class="picker-arrow">{{stageLocked ? '已指定' : '⌄'}}</text></view>
+            </picker>
+            <text wx:if="{{clinic.address}}" class="field-hint">{{clinic.address}}</text>
+          </view>
+          <view class="field">
+            <text class="label">负责医生</text>
+            <picker range="{{doctors}}" range-key="pickerLabel" value="{{doctorIndex}}" bindchange="changeDoctor" disabled="{{stageLocked || submitting || pendingRetry}}">
+              <view class="booking-picker {{stageLocked ? 'locked-picker' : ''}}"><view><text>{{doctor.name}}</text><text wx:if="{{doctor.title}}" class="doctor-title">{{doctor.title}}</text></view><text class="picker-arrow">{{stageLocked ? '已指定' : '⌄'}}</text></view>
+            </picker>
+          </view>
+          <view class="field last-field">
+            <text class="label">预约项目</text>
+            <picker range="{{services}}" range-key="pickerLabel" value="{{serviceIndex}}" bindchange="changeService" disabled="{{stageLocked || submitting || pendingRetry}}">
+              <view class="booking-picker {{stageLocked ? 'locked-picker' : ''}}"><text>{{service.name}}</text><text class="picker-arrow">{{stageLocked ? '已指定' : '⌄'}}</text></view>
+            </picker>
+            <text class="field-hint">本次预计安排 {{service.minutes}} 分钟，具体诊疗以门诊确认结果为准。</text>
+          </view>
+        </view>
+
+        <view class="card booking-card">
+          <view class="booking-section-head"><text class="step-number">02</text><view class="section-title">选择日期与时段</view></view>
+          <picker mode="date" value="{{day}}" start="{{today}}" bindchange="changeDate" disabled="{{submitting || pendingRetry}}">
+            <view class="date-picker"><view><text class="date-value">{{day}}</text><text class="date-picker-label">选择其他日期</text></view><text class="picker-arrow">⌄</text></view>
+          </picker>
+          <scroll-view scroll-x class="day-scroll" enable-flex>
+            <view class="day-strip">
+              <button wx:for="{{days}}" wx:key="day" class="day-chip {{day === item.day ? 'day-selected' : ''}}" data-day="{{item.day}}" bindtap="chooseDay" disabled="{{submitting || pendingRetry}}"><text>{{item.label}}</text><text class="day-number">{{item.date}}</text></button>
+            </view>
+          </scroll-view>
+          <view wx:if="{{slotsLoading}}" class="slots-loading"><view class="loading-dot"></view><text>正在核对可预约时段…</text></view>
+          <view wx:elif="{{slotError}}" class="slot-failure"><text>{{slotError}}</text><button class="slot-retry" bindtap="loadSlots">重新查询</button></view>
+          <view wx:elif="{{slotsLoaded && !slotCount}}" class="empty slots-empty"><view class="empty-slot-title">这一天暂无可预约时段</view><text>可以换个日期，或选择其他医生查询。</text><button class="slot-retry" bindtap="loadSlots">刷新时段</button></view>
+          <block wx:else>
+            <view wx:for="{{slotGroups}}" wx:for-item="group" wx:key="key" class="slot-section">
+              <view class="slot-period">{{group.title}}</view>
+              <view class="slot-grid">
+                <button wx:for="{{group.items}}" wx:for-item="slot" wx:key="starts" class="slot-button {{selectedStarts === slot.starts ? 'slot-selected' : ''}}" data-starts="{{slot.starts}}" bindtap="chooseSlot" disabled="{{submitting || pendingRetry}}"><text class="slot-start">{{slot.time}}</text><text class="slot-end">至 {{slot.endTime}}</text></button>
+              </view>
+            </view>
+          </block>
+          <view wx:if="{{selectedStarts}}" class="selection-note"><text class="selection-check">✓</text><text>已选 {{selectedDayText}} · {{selectedTime}}</text></view>
+        </view>
+
+        <view class="card booking-card">
+          <view class="booking-section-head"><text class="step-number">03</text><view class="section-title">补充就诊意向</view></view>
+          <textarea class="booking-reason" value="{{reason}}" bindinput="changeReason" maxlength="500" disabled="{{submitting || pendingRetry}}" placeholder="请简要说明希望安排的检查、治疗或复诊事项" placeholder-class="reason-placeholder" auto-height></textarea>
+          <text class="field-hint">这段说明会随申请一起交给门诊，便于提前了解您的安排。</text>
+        </view>
+        <view class="booking-confirm-note">提交的是预约申请；门诊确认后，正式就诊安排才会生效。</view>
+        <view class="sticky-actions booking-actions"><button class="primary" form-type="submit" loading="{{submitting}}" disabled="{{!canSubmit || submitting}}">{{submitting ? '正在核对并提交' : pendingRetry ? '重试本次申请' : '提交预约申请'}}</button></view>
+      </form>
+    </block>
+  </block>
+</view>

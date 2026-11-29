@@ -1,0 +1,1 @@
+module.exports = {"baseUrl": "https://yunqi-dental-350210-13-1535668150.sh.run.tcloudbase.com", "timeout": 35000, "env": "cloud1-d6gjt4al6ff038652", "service": "yunqi-dental"};

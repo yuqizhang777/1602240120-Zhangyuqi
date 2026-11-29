@@ -1,0 +1,40 @@
+<view class="page appointments-page">
+  <view class="appointments-header">
+    <view class="eyebrow">YUNQI · 就诊安排</view>
+    <view class="header-row"><view class="appointments-title">我的预约</view><button class="booking-link" bindtap="book">＋ 预约就诊</button></view>
+    <view wx:if="{{patient}}" class="current-patient"><view class="patient-dot"></view><text>{{patient.name}}</text><text class="patient-number">{{patient.number}}</text></view>
+    <text wx:else class="muted small">每一次安排，都清楚可查。</text>
+  </view>
+
+  <view wx:if="{{nextAppointment && !filter && !loading}}" class="next-appointment" data-id="{{nextAppointment.id}}" bindtap="openAppointment" hover-class="next-pressed">
+    <view class="next-top"><text class="next-caption">接下来的就诊安排</text><text class="next-status">{{nextAppointment.statusText}}</text></view>
+    <view class="next-time"><text class="next-date">{{nextAppointment.dateShort}}</text><text class="next-hours">{{nextAppointment.timeRange}}</text></view>
+    <view class="next-bottom"><view class="next-clinic">{{nextAppointment.clinic_name}}<text>{{nextAppointment.doctor_name}}</text></view><text class="next-arrow">↗</text></view>
+  </view>
+
+  <view class="appointment-tabs" role="tablist">
+    <button wx:for="{{filters}}" wx:key="key" class="appointment-tab {{filter === item.key ? 'selected-tab' : ''}}" data-key="{{item.key}}" bindtap="changeFilter" role="tab" aria-selected="{{filter === item.key}}">{{item.label}}</button>
+  </view>
+  <view wx:if="{{loading}}" class="loading">正在读取预约记录…</view>
+  <view wx:elif="{{loadError}}" class="card load-error-card"><view class="error">{{loadError}}</view><button class="secondary" bindtap="refresh">重新读取</button></view>
+  <block wx:else>
+    <view wx:if="{{error && !moreError}}" class="error">{{error}}</view>
+    <view wx:if="{{items.length}}" class="list-heading"><text>{{filterLabel}}记录</text><text>共 {{total}} 条</text></view>
+    <view wx:for="{{items}}" wx:key="id" class="card appointment-card">
+      <view class="appointment-card-head"><text class="record-number">{{item.number}}</text><text class="badge {{item.statusTone}}">{{item.statusText}}</text></view>
+      <view class="appointment-main">
+        <view class="calendar-date"><text class="calendar-month">{{item.monthText}}</text><text class="calendar-day">{{item.dayNumber}}</text></view>
+        <view class="appointment-copy"><view class="appointment-time">{{item.timeRange}}</view><view class="appointment-clinic">{{item.clinic_name}}</view><view class="appointment-doctor">{{item.doctor_name}}<text wx:if="{{item.roomText}}"> · {{item.roomText}}</text></view></view>
+      </view>
+      <view wx:if="{{item.reason}}" class="appointment-reason"><text class="reason-label">就诊意向</text><text class="reason-content">{{item.reason}}</text></view>
+      <view wx:if="{{item.pendingNote}}" class="appointment-notice">{{item.pendingNote}}</view>
+      <view wx:elif="{{item.outcomeNote}}" class="appointment-notice outcome-notice">{{item.outcomeNote}}</view>
+      <view class="appointment-footer"><text wx:if="{{item.stage_id}}" class="related-plan">关联疗程阶段</text><text wx:else class="record-patient">{{patient.name}} 的就诊安排</text><button class="detail-button" data-id="{{item.id}}" bindtap="openAppointment">查看详情 <text>→</text></button></view>
+    </view>
+    <view wx:if="{{loaded && !items.length}}" class="empty appointment-empty"><view class="empty-calendar"><view class="empty-calendar-top"></view><text>—</text></view><view class="empty-title">{{filter ? '暂无这类预约记录' : '还没有预约记录'}}</view><text class="empty-copy">{{filter ? '可以切换其他分类，查看全部就诊安排。' : '选好门诊、医生与时段，开始下一次就诊安排。'}}</text><button wx:if="{{!filter}}" class="empty-book" bindtap="book">预约一次就诊 →</button></view>
+    <view wx:if="{{moreError}}" class="error more-error">{{moreError}}</view>
+    <button wx:if="{{hasMore}}" class="load-more" loading="{{loadingMore}}" disabled="{{loadingMore}}" bindtap="loadMore">{{loadingMore ? '正在读取更多记录' : moreError ? '重试加载更多' : '加载更多预约'}}</button>
+    <view wx:elif="{{loaded && items.length}}" class="list-end"><view></view><text>已显示全部记录</text><view></view></view>
+  </block>
+  <view class="appointments-note">待确认申请尚未成为正式预约，请以门诊确认结果为准。</view>
+</view>

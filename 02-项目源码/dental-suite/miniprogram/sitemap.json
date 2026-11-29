@@ -1,0 +1,9 @@
+{
+  "desc": "患者业务页面不参与索引",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

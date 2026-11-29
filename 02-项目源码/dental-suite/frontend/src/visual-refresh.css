@@ -1,0 +1,243 @@
+/* Yunqi visual language: deep coastal blue, mineral white, warm brass. */
+:root{--ink:#213d4c;--blue:#236580;--blue-dark:#17485d;--soft:#eaf3f5;--line:#dfe8eb;--muted:#647e8a;--red:#ab5549;--amber:#a46a22;background:#f3f5f4;color:var(--ink);font-size:14px}
+body{background:#f3f5f4}
+button,input,select,textarea{font-feature-settings:"tnum"}
+p{color:#647985}
+.muted,small{color:var(--muted)}
+.btn{border-radius:10px;min-height:40px;font-size:13px;padding:8px 16px;border-color:#d5e1e6;box-shadow:0 2px 3px #183e4f04;transition:background .18s,border-color .18s,box-shadow .18s}
+.btn:hover{background:#eef5f5;border-color:#afc8d2}
+.btn.primary{background:var(--blue);border-color:var(--blue);box-shadow:0 4px 10px #24658018}
+.btn.primary:hover{background:#174f67;box-shadow:0 6px 15px #174f6726}
+.text-btn{font-size:13px;color:#236580}
+input,select,textarea{border-radius:9px;border-color:#d3e0e5}
+input:focus,select:focus,textarea:focus{border-color:#568da1;box-shadow:0 0 0 3px #ddeef3}
+:is(button,a,input,select,textarea):focus-visible{outline:3px solid #78b4c6;outline-offset:3px}
+.brand{letter-spacing:1.5px}
+.brand-mark{background:#e6f1f3;border-color:#a8c6d0;color:#245b71;border-radius:12px}
+.badge{border-radius:6px;font-size:12px;padding:4px 9px;font-weight:500}
+.badge.confirmed,.badge.approved,.badge.active,.badge.accepted,.badge.scheduled,.badge.ready{background:#e4f0f5;color:#28607a}
+.badge.verified,.badge.completed,.badge.done,.badge.closed,.badge.used,.badge.verified_none{background:#e5f0e9;color:#3e705a}
+.badge.requested,.badge.pending,.badge.waiting,.badge.awaiting,.badge.unknown,.badge.reported{background:#faf0de;color:#8c6026}
+.badge.needs_doctor,.badge.failed,.badge.rework,.badge.missed{background:#f9e8e4;color:#a34d40}
+
+/* Login: an editorial cover with a calm, clearly actionable access panel. */
+.login-shell{background:#f6f4ef;padding:22px;gap:0;grid-template-columns:55% 45%;min-height:100vh}
+.login-visual{min-height:calc(100vh - 44px);border-radius:24px;isolation:isolate;background:#b2c2c7}
+.login-visual>img{object-position:57% center}
+.login-image-shade{background:linear-gradient(180deg,#102b3b35 0%,transparent 30%,#102d4080 69%,#102d40dc 100%)}
+.login-visual>.brand{top:35px;left:36px;font-size:23px}
+.brand.light .brand-mark{border-color:#ffffff75;background:#ffffff16}
+.login-quote{bottom:84px;left:48px;right:32px}
+.login-quote .eyebrow{display:flex;align-items:center;gap:13px;font-size:11px;letter-spacing:2px;margin-bottom:20px}
+.quote-line{width:32px;height:1px;background:#e6d5ad;display:inline-block}
+.login-quote h1{font-family:"Songti SC","SimSun",serif;font-size:clamp(36px,3.6vw,56px);font-weight:400;letter-spacing:3px;line-height:1.5;text-shadow:0 2px 12px #102b3b20}
+.login-quote p:last-child{font-size:15px;color:#edf2f3;line-height:1.9;margin-top:24px}
+.login-panel{min-height:calc(100vh - 44px);padding:38px 12% 27px}
+.login-form{max-width:380px}
+.login-emblem{width:57px;height:62px;background:#e5eeed;border:1px solid #cadcda;border-radius:17px;display:flex;align-items:center;justify-content:center;color:#2e6474;margin-bottom:25px;box-shadow:0 6px 12px #31546007}
+.login-emblem svg{width:36px;height:36px;stroke-width:1.2}
+.login-topline{align-items:center;justify-content:flex-start;gap:8px;border-color:#dce3df;font-size:12px;margin-bottom:30px;padding-bottom:17px}
+.login-topline>span:last-child{margin-left:auto;font-size:10px;letter-spacing:1px}
+.login-platform-dot{width:6px;height:6px;border-radius:50%;background:#71a294}
+.login-form h2{font-size:34px;letter-spacing:1px;color:#1e3c4b}
+.login-form>p{font-size:14px;line-height:1.8}
+.login-form form{margin-top:29px}
+.login-form .field>span{font-size:13px;color:#4c6571;margin-bottom:8px}
+.login-form input{min-height:50px;background:#ffffffd9;border-color:#d2dfdf;border-radius:10px;font-size:14px}
+.login-submit{min-height:51px;border-radius:10px;font-size:14px;letter-spacing:.5px}
+.login-help{font-size:12px!important;line-height:1.9!important;color:#6d818a!important;margin:22px 0}
+.demo-access-trigger{border-radius:13px;background:#e9f0ee;border-color:#cfddd8;padding:15px 14px;transition:background .2s,border-color .2s}
+.demo-access-trigger:hover{background:#dceae7;border-color:#9ebdb3}
+.demo-trigger-icon{color:#387368}
+.demo-access-trigger strong{font-size:13px}
+.demo-access-trigger small{font-size:11px!important;color:#577168}
+.demo-trigger-arrow{font-size:11px!important;color:#3a665c}
+.login-panel>footer{font-size:11px;color:#788b90;gap:15px}
+
+/* Staff shell. The sidebar is the brand anchor; work surfaces stay light. */
+.sidebar{width:232px;padding:28px 17px 22px;background:#173d50;border:0;box-shadow:4px 0 20px #163a4e08}
+.sidebar .brand{color:#f4f8f8;font-size:19px;gap:10px;padding:0 11px}
+.sidebar .brand small{color:#a9c6cf;font-size:8px;letter-spacing:2px}
+.sidebar .brand-mark{background:#ffffff0a;border-color:#7ca4b052;color:#d6eaf0}
+.sidebar .workspace-name{margin:25px 11px 19px;color:#bbd1d9;font-size:11px}
+.sidebar .status-dot{background:#a7d2bd;box-shadow:0 0 0 3px #a7d2bd12}
+.sidebar .nav-caption{font-size:10px;letter-spacing:1.8px;color:#87a8b6;margin:14px 13px 8px}
+.sidebar nav{scrollbar-width:thin;scrollbar-color:#4d7181 transparent}
+.sidebar .grouped-nav button{font-size:13px;color:#c6d8df;min-height:43px;padding:10px 13px;border-radius:9px;gap:12px;transition:background .18s,color .18s}
+.sidebar nav button svg{color:#97bdcb;width:19px;height:19px}
+.sidebar nav button:hover{background:#ffffff0d;color:#fff}
+.sidebar nav button.selected{background:#e3efef;color:#194a5d;box-shadow:0 4px 10px #061a2212}
+.sidebar nav button.selected svg{color:#276c7e}
+.sidebar nav button.selected i{background:#377b87;width:5px;height:5px}
+.sidebar-bottom{padding:20px 12px 0;border-top:1px solid #7597a42a;margin-top:auto}
+.sidebar-bottom .branch-mini{font-size:11px;color:#b4cdd6}
+.sidebar-bottom p{font-size:10px;color:#92aebb;line-height:1.8}
+.sidebar .demo-label{border-color:#668e9c55;color:#a7c6ce;background:#ffffff05;font-size:10px}
+.workspace{margin-left:232px;width:calc(100% - 232px)}
+.topbar{height:76px;padding:0 34px;background:#fcfdfbe8;border-color:#dfe7e6}
+.breadcrumb{color:#4d6c7b;font-size:13px}
+.breadcrumb span{color:#afc2c8}
+.date-label{color:#6a818b;font-size:12px}
+.avatar{width:37px;height:37px;background:#deebee;color:#315c70;font-size:12px;border:3px solid #f8fbfa}
+.user-label{font-size:12px}.user-label small{font-size:11px}
+.user-menu summary{padding:7px 9px;border:1px solid #dce6e8;border-radius:8px;font-size:15px}
+.user-menu>div{border-radius:12px;padding:7px;box-shadow:0 10px 30px #173d5015;min-width:165px}
+.user-menu button{font-size:13px;border-radius:6px}
+.page-content{padding:27px 34px 0;max-width:1630px}
+.page-heading{margin-bottom:22px}
+.page-heading h1{font-size:28px;font-weight:650;letter-spacing:.3px}
+.page-heading .eyebrow{color:#6b8997;font-size:10px;letter-spacing:1.6px}
+.page-heading>div:first-child>p:not(.eyebrow){font-size:13px;color:#6e828d}
+.panel{border:1px solid #e0e7e6;border-radius:16px;padding:23px 25px;box-shadow:0 3px 12px #25465704}
+.section-heading{margin-bottom:19px}
+.section-heading h2,.panel>h2{font-size:18px;font-weight:600;letter-spacing:.2px}
+.section-heading p{font-size:13px}
+.count{background:#e8f1f3;color:#3a6b80;font-size:12px;border-radius:6px;padding:3px 8px}
+.small-tag{font-size:11px;background:#f5ede1;color:#92713d;padding:4px 9px;border-radius:6px}
+
+/* Welcome and shortcuts use real role permissions and existing application routes. */
+.workspace-welcome{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,1fr);background:#dfecef;border-radius:20px;overflow:hidden;margin-bottom:18px;min-height:230px;border:1px solid #d4e3e7}
+.welcome-copy{padding:26px 32px;background:#e4eef0}
+.welcome-kicker{display:flex;align-items:center;gap:9px;font-size:10px;letter-spacing:1.8px;color:#4f7686;margin:0 0 15px}
+.welcome-kicker>span{width:6px;height:6px;border-radius:50%;background:#649482}
+.welcome-copy h2{font-size:16px;font-weight:500;color:#375e70}
+.welcome-copy .welcome-message{font-size:29px;font-weight:600;letter-spacing:1px;line-height:1.45;color:#204f64;margin:9px 0 20px}
+.welcome-context{display:flex;align-items:center;gap:8px;font-size:11px;color:#527482;flex-wrap:wrap}
+.welcome-context svg{width:15px;height:15px}
+.welcome-context i{height:10px;width:1px;background:#aac3cc;margin:0 5px}
+.welcome-image{position:relative;min-width:0;overflow:hidden;isolation:isolate}
+.welcome-image>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 47%;transition:transform .6s}
+.welcome-image:after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#123746a8);z-index:0;pointer-events:none}
+.welcome-photo-label{position:absolute;bottom:19px;left:23px;right:18px;display:flex;align-items:center;gap:8px;z-index:1;color:#fff;font-size:9px;letter-spacing:1.8px}
+.welcome-photo-label svg{width:23px;height:23px;stroke-width:1.1}.welcome-photo-label small{margin-left:auto;color:#fff;font-size:9px;letter-spacing:0}
+.work-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.work-shortcuts>button{display:flex;align-items:center;text-align:left;gap:12px;background:#fff;border:1px solid #e0e7e6;border-radius:12px;padding:16px;min-width:0;transition:background .18s,border-color .18s,box-shadow .18s}
+.work-shortcuts>button:hover{border-color:#9bbfc9;background:#f9fcfc;box-shadow:0 5px 13px #234b6008}
+.shortcut-symbol{width:37px;height:39px;background:#e8f1f3;color:#3e7389;display:flex;align-items:center;justify-content:center;border-radius:10px;flex-shrink:0}
+.work-shortcuts>button:nth-child(2) .shortcut-symbol{background:#f3eee4;color:#9d7b43}
+.work-shortcuts>button:nth-child(3) .shortcut-symbol{background:#e8f0e9;color:#5d8773}
+.work-shortcuts>button:nth-child(4) .shortcut-symbol{background:#ececf5;color:#797897}
+.shortcut-copy{display:flex;flex-direction:column;min-width:0;gap:3px}.shortcut-copy strong{font-size:13px}.shortcut-copy small{font-size:11px;color:#73858e;white-space:nowrap}
+.work-shortcuts>button>svg{margin-left:auto;width:15px;height:15px;color:#9aafb8}
+.stat-grid{gap:14px;background:none;border:0;margin-bottom:22px}
+.stat-grid>button{border:1px solid #dce6e9!important;border-radius:14px;background:#fff;padding:18px 22px;box-shadow:0 3px 10px #234c5c03}
+.stat-grid>button:first-child{background:#edf5f7;border-color:#cfdee5!important}
+.stat-grid>button:nth-child(3){background:#fbf7ef;border-color:#e9dfcb!important}
+.stat-grid>button:hover{border-color:#a9c3cb!important;background:#f5fafb}
+.stat-grid>button>span{display:flex;align-items:center;gap:8px;font-size:12px;color:#557381}
+.stat-grid>button>span svg{width:17px;height:17px;color:#6f95a5}
+.stat-grid strong{font-size:36px;font-weight:550;line-height:1.55;margin:4px 0 0;color:#234e63}
+.stat-grid strong.amber-text{color:#a46a22}
+.stat-grid strong small{font-size:12px;color:#6e8691;margin-left:8px}
+.stat-grid p{font-size:11px;color:#748b96}
+.dashboard-grid{gap:20px;align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(275px,1fr)}
+.schedule-panel{min-height:345px}
+.schedule-line{grid-template-columns:56px minmax(120px,1fr) 62px auto 34px;gap:12px;padding:20px 0;border-top:1px solid #e7eeed}
+.schedule-line time{color:#315f73;font-size:15px;font-weight:600;align-self:start;padding-top:3px}
+.schedule-line time small{display:block;font-size:9px;color:#8398a2;font-weight:400;margin-top:4px;white-space:nowrap}
+.schedule-patient{display:flex;gap:12px;align-items:center;min-width:0}
+.schedule-patient>div{min-width:0}
+.schedule-avatar{display:flex;align-items:center;justify-content:center;width:36px;height:39px;border-radius:11px;background:#e9f1f0;color:#527b7e;font-size:14px;flex-shrink:0}
+.schedule-line:nth-of-type(3n) .schedule-avatar{background:#f5eee3;color:#917345}
+.schedule-line strong{font-size:14px;color:#254857}
+.schedule-line p{font-size:12px;color:#6b808b;overflow-wrap:anywhere}
+.schedule-line>span:not(.badge){font-size:12px;color:#6e8490}
+.priority-panel{background:#fffefa;border-top:3px solid #d7bf8d}
+.priority-item{padding:14px 0;border-color:#e9eeea;gap:12px}
+.priority-item:hover strong{color:#236580}
+.priority-item strong{font-size:13px;font-weight:500}.priority-item p{font-size:11px;color:#72868f}
+.priority-dot{width:7px;height:7px;background:#86a8b4}.priority-dot.overdue{background:#c59c55;box-shadow:0 0 0 4px #c59c5510}
+.workflow-note{background:#eaf0ee;border:1px solid #dce6e0;border-radius:12px;padding:17px 21px;margin:0 0 24px;color:#7c9f95;gap:15px}
+.workflow-note strong{color:#466e66;font-size:12px}.workflow-note p{font-size:11px;color:#6c8981;margin-top:4px}
+
+/* Lists, forms and patient context inherit the same stronger hierarchy. */
+.list-panel{padding:22px 23px 0}
+.toolbar{gap:11px;margin-bottom:21px}
+.toolbar input,.toolbar select{min-height:41px;font-size:13px;background:#fcfdfc}
+.toolbar>label:not(.search-box){font-size:13px}
+.search-box{max-width:410px}.search-box input{background:#f5f8f7;border-color:#dce6e4}
+.search-box svg{width:18px;height:18px;color:#7895a3}
+.pagination{font-size:12px;color:#65808c;padding:19px 0}.pagination .btn{min-height:36px;font-size:12px;border-radius:8px}
+.tabs,.patient-record-tabs{padding:5px;gap:6px;border:1px solid #dce6e5;background:#eaf0ef;border-radius:12px;scrollbar-width:thin}
+.tabs button,.patient-record-tabs button{padding:10px 15px;border-radius:8px;font-size:13px;color:#5e7b88;white-space:nowrap}
+.tabs button.selected,.patient-record-tabs button.selected{background:white;color:#245e74;box-shadow:0 2px 6px #2345590a}
+.tabs button.selected:after,.patient-record-tabs button.selected:after{display:none}
+.patient-record-tabs button>span{font-size:11px;background:#edf3f3;color:#608392}
+.patient-context-strip{background:#e4eff0;border:1px solid #ccdee2;border-radius:16px;padding:24px;gap:24px}
+.patient-initial{width:55px;height:59px;border-radius:16px;background:#2e6b7c;color:#fff;font-size:23px;box-shadow:0 5px 10px #326b7c13}
+.patient-context-strip strong{font-size:20px;color:#224e60}.patient-context-strip strong small{font-size:12px;color:#64828e}
+.patient-context-strip p{font-size:13px;color:#5d7d88}
+.patient-safety{display:flex;flex-direction:column;gap:5px;margin-left:auto;align-items:flex-start;flex-shrink:0}
+.patient-safety>small{font-size:11px;color:#5e7c88}
+.patient-record-shortcuts{gap:10px}
+.patient-record-shortcuts>button{padding:15px 12px;border:1px solid #e3eceb;border-radius:10px;background:#f8fbfa}
+.patient-record-shortcuts>button:hover{background:#eaf3f2;border-color:#bad2d3}
+.patient-record-shortcuts>button>span{font-size:13px;color:#4a7180}.patient-record-shortcuts strong{font-size:21px;color:#315f72}
+.facts{font-size:13px}.facts dt{color:#7a8f96}.facts dd{color:#385865}
+.patient-recent-icon{width:39px;height:42px;border-radius:11px;background:#e8f2f2;color:#638f9c}
+.patient-recent-row{padding:18px 0}.patient-recent-row strong{font-size:14px}.patient-recent-row small{font-size:11px}.patient-recent-row p{font-size:12px}
+.modal{border-radius:20px;border:1px solid #dce7e8;box-shadow:0 25px 90px #16394c35}
+.modal h2{font-size:23px}.modal .field>span{font-size:13px}.modal footer{border-color:#e0e9e9}
+.overlay{background:#15334667;backdrop-filter:blur(5px)}
+.page-footer{border-color:#d9e3e1;color:#7a9198;font-size:11px;margin-top:27px;padding:20px 0}
+.metric-row strong{color:#28566c}.invoice-banner{background:#eaf2f3;border-color:#d3e3e6}.invoice-banner strong{color:#245d73}
+.clinical-strip{background:#edf3ef;border:1px solid #d7e4db;border-radius:12px}
+.allergy-warning{background:#fae8e2;color:#9c4f40;border-radius:7px;padding:4px 9px}
+
+/* Patient portal keeps the photography, with stronger appointment and balance cards. */
+.patient-shell .workspace{margin-left:0;width:100%}
+.patient-shell .topbar{background:#fcfdfb}
+.patient-nav button{font-size:13px}.patient-nav button.selected{color:#205e74}
+.patient-hero{border-radius:22px;overflow:hidden;border:1px solid #d7e4e4}
+.hero-copy h1{font-size:36px;color:#214c5e;letter-spacing:1px;line-height:1.5}
+.hero-copy>p:not(.eyebrow){font-size:14px;color:#5f7e88}
+.hero-copy .eyebrow{color:#528092;font-size:10px}
+.next-visit{border-top:3px solid #6297a7;background:#fcfefd}
+.big-date{font-size:29px;color:#27596d}.big-date span{color:#6a8f9e}
+.patient-plan strong{font-size:15px}.patient-plan p{font-size:13px}
+.patient-plan progress{height:7px;border-radius:6px;overflow:hidden;accent-color:#548e9b}
+.care-story{border-radius:18px;border:1px solid #dfe5df;overflow:hidden}
+.care-story h2{font-size:25px;color:#325b60}.care-story p:not(.eyebrow){font-size:13px;line-height:1.9}
+.balance-card{background:#1e4e62;border-color:#1e4e62;color:#f4f8f7}
+.balance-card h2,.balance-card strong{color:#fff}.balance-card small{color:#aecbd5}.balance-card .text-btn{color:#e2e8cf}
+.balance-card>div{border-color:#ffffff20}.balance-card strong{font-size:29px}
+.demo-panel{border-radius:20px}.demo-account-card{border-radius:12px}.demo-account-card strong{font-size:14px}
+
+@media(min-width:1600px){.welcome-copy{padding:28px 38px}.workspace-welcome{min-height:250px}.welcome-copy .welcome-message{font-size:33px}}
+@media(max-width:1200px){
+  .page-content{padding:24px 24px 0}.topbar{padding:0 24px}.work-shortcuts{gap:10px}.work-shortcuts>button{padding:13px 11px;gap:9px}.work-shortcuts>button>svg{display:none}.shortcut-copy small{font-size:10px}
+  .dashboard-grid{grid-template-columns:minmax(0,1.4fr) minmax(255px,1fr)}.schedule-avatar{display:none}.schedule-line{gap:9px;grid-template-columns:48px minmax(90px,1fr) 56px auto 30px}.schedule-line .badge{font-size:11px;padding:3px 6px}
+  .stat-grid>button{padding:17px}.stat-grid p{font-size:10px}.patient-context-strip{flex-wrap:wrap}.patient-safety{margin-left:auto}.patient-context-strip>.button-row{margin-left:auto}
+}
+@media(max-width:1000px){
+  .sidebar{width:204px;padding-left:12px;padding-right:12px}.sidebar .brand{font-size:17px}.workspace{margin-left:204px;width:calc(100% - 204px)}
+  .workspace-welcome{grid-template-columns:minmax(0,1.3fr) minmax(175px,1fr);min-height:215px}.welcome-copy{padding:23px}.welcome-copy .welcome-message{font-size:25px}.welcome-context{font-size:10px}.welcome-context>span:last-child,.welcome-context i{display:none}.welcome-photo-label{left:16px;font-size:8px}.welcome-photo-label small{display:none}
+  .work-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}.work-shortcuts>button{padding:14px}.shortcut-copy small{font-size:11px}.work-shortcuts>button>svg{display:block}
+  .dashboard-grid{grid-template-columns:1fr}.schedule-avatar{display:flex}.schedule-line{grid-template-columns:56px minmax(120px,1fr) 70px auto 36px}.schedule-panel{min-height:0}.stat-grid{gap:10px}.stat-grid>button{padding:15px 12px}.stat-grid p{line-height:1.6;min-height:32px}
+  .login-shell{grid-template-columns:51% 49%;padding:15px}.login-visual{border-radius:20px}.login-panel{padding:40px 9% 20px}.login-quote{left:30px;right:25px;bottom:85px}.login-quote h1{font-size:39px}.login-visual>.brand{left:30px;top:30px}.login-topline>span:last-child{font-size:8px}.login-panel>footer{font-size:10px}
+}
+@media(max-width:760px){
+  :root{font-size:14px}.sidebar{width:246px;padding:23px 15px;transform:translateX(-100%);transition:transform .2s;box-shadow:none}.sidebar.visible{transform:translateX(0);box-shadow:8px 0 35px #15394e33}
+  .workspace{margin-left:0;width:100%}.sidebar .grouped-nav button{font-size:14px;min-height:44px}.sidebar .nav-caption{font-size:11px}.sidebar .brand{font-size:20px}.sidebar .workspace-name{font-size:12px}
+  .topbar{height:66px;padding:0 18px;gap:10px}.topbar-right{gap:8px}.user-label{font-size:11px}.user-label small{font-size:10px}.avatar{width:32px;height:32px;font-size:11px}.user-menu summary{padding:5px 8px}.breadcrumb{font-size:12px}.breadcrumb span{margin:0 7px}
+  .page-content{padding:21px 17px 0}.page-heading{align-items:flex-start;gap:14px;margin-bottom:20px;flex-wrap:wrap}.page-heading h1{font-size:25px}.page-heading .eyebrow{font-size:10px}.page-heading>div:first-child>p:not(.eyebrow){font-size:12px;line-height:1.8}.page-heading .button-row{gap:8px}
+  .btn{font-size:12px;min-height:42px;padding:8px 13px}.text-btn{font-size:13px;min-height:36px}.button-row{gap:8px}
+  .workspace-welcome{grid-template-columns:1fr;min-height:0;border-radius:17px;margin-bottom:14px}.welcome-copy{padding:23px}.welcome-kicker{font-size:9px;margin-bottom:13px}.welcome-copy h2{font-size:15px}.welcome-copy .welcome-message{font-size:27px;margin-bottom:16px}.welcome-context{font-size:11px}
+  .welcome-image{height:142px}.welcome-image>img{object-position:center 48%}.welcome-photo-label{bottom:13px;font-size:9px}.welcome-photo-label small{display:block;font-size:9px}
+  .work-shortcuts{gap:9px;margin-bottom:17px}.work-shortcuts>button{padding:12px 10px;gap:9px}.shortcut-symbol{width:31px;height:35px;border-radius:9px}.shortcut-symbol svg{width:18px;height:18px}.shortcut-copy strong{font-size:12px}.shortcut-copy small{font-size:10px;white-space:normal}.work-shortcuts>button>svg{display:none}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}.stat-grid>button{padding:16px;border-radius:12px}.stat-grid>button>span{font-size:12px;gap:7px}.stat-grid strong{font-size:32px}.stat-grid strong small{font-size:11px}.stat-grid p{font-size:11px;min-height:0}
+  .dashboard-grid{gap:0}.panel{padding:20px 17px;border-radius:14px;margin-bottom:17px}.section-heading{gap:10px;margin-bottom:17px}.section-heading h2,.panel>h2{font-size:17px}.section-heading p{font-size:12px}.count{font-size:11px}.small-tag{font-size:11px}
+  .schedule-line{grid-template-columns:48px minmax(0,1fr) auto;gap:10px;padding:17px 0}.schedule-line time{font-size:14px}.schedule-line time small{font-size:9px}.schedule-avatar{display:none}.schedule-line strong{font-size:14px}.schedule-line p{font-size:12px}.schedule-line>span:not(.badge){display:none}.schedule-line>.badge{grid-column:2;justify-self:start;font-size:11px}.schedule-line>.text-btn{grid-column:3;grid-row:span 2;min-height:38px;align-self:center}.schedule-line>.schedule-patient{grid-column:2}.schedule-line>time{grid-row:span 2}
+  .priority-item strong{font-size:14px}.priority-item p{font-size:12px}.priority-item{padding:16px 0}.workflow-note{padding:15px;gap:11px}.workflow-note strong{font-size:12px}.workflow-note p{font-size:11px;line-height:1.8}.workflow-note svg{width:27px;height:27px}
+  .toolbar{gap:10px}.toolbar input,.toolbar select{font-size:13px;min-height:44px}.search-box{min-width:0;max-width:none;width:100%;flex-basis:100%}.list-panel{padding:17px 15px 0}.pagination{font-size:11px;flex-wrap:wrap;gap:12px}.pagination .btn{font-size:12px;min-height:40px;padding:7px 12px}
+  .tabs,.patient-record-tabs{margin:13px 0 18px;gap:5px}.tabs button,.patient-record-tabs button{font-size:13px;padding:10px 13px;min-height:42px}.patient-record-tabs button>span{font-size:10px}
+  .patient-context-strip{padding:20px 17px;flex-direction:row;gap:17px;align-items:center}.patient-context-strip>div:first-child{width:100%;gap:13px}.patient-initial{width:47px;height:51px;font-size:22px;border-radius:13px}.patient-context-strip strong{font-size:19px}.patient-context-strip strong small{font-size:11px;display:inline;margin-left:8px}.patient-context-strip p{font-size:12px}.patient-safety{margin-left:0;gap:5px}.patient-context-strip>.button-row{margin-left:0;width:100%;justify-content:flex-start}.patient-context-strip .btn{font-size:12px;min-height:41px;padding:8px 12px}
+  .patient-overview-grid{grid-template-columns:1fr}.patient-record-shortcuts{gap:9px}.patient-record-shortcuts>button{padding:13px 10px;flex-wrap:wrap;gap:10px}.patient-record-shortcuts>button>span{font-size:12px;gap:7px}.patient-record-shortcuts strong{font-size:20px}.patient-record-shortcuts>button>span svg{width:17px}.facts{font-size:13px;grid-template-columns:87px 1fr;gap:12px}.facts dt,.facts dd{font-size:13px}
+  .patient-recent-row{gap:10px;flex-wrap:wrap;padding:16px 0}.patient-recent-row>div{min-width:170px}.patient-recent-icon{width:32px;height:37px}.patient-recent-row strong{font-size:13px}.patient-recent-row small{font-size:11px}.patient-recent-row p{font-size:12px}.patient-recent-row>.badge{margin-left:42px}.patient-recent-row>.text-btn{margin-left:auto}.patient-path-panel .section-heading small{font-size:10px}.caption{font-size:11px;line-height:1.8}
+  .badge{font-size:11px;padding:4px 8px}.modal{padding:24px 19px;border-radius:17px}.modal h2{font-size:21px}.modal .field>span{font-size:13px}.modal input,.modal select,.modal textarea{font-size:14px;min-height:43px}.overlay{padding:12px}.form-grid{gap:16px}.page-footer{font-size:10px;padding:17px 0;gap:12px}
+  .login-shell{display:block;padding:12px;background:#f6f4ef}.login-visual{min-height:310px;border-radius:19px}.login-visual>img{object-position:center 40%}.login-visual>.brand{top:23px;left:24px;font-size:20px}.login-quote{left:25px;bottom:27px;right:20px}.login-quote .eyebrow{font-size:8px;letter-spacing:1.5px;margin-bottom:11px}.login-quote h1{font-size:31px;line-height:1.4;letter-spacing:2px}.login-quote p:last-child{display:none}.login-visual .image-note{font-size:8px;bottom:10px;right:13px}.login-panel{min-height:0;padding:31px 17px 19px}.login-form{max-width:420px}.login-emblem{display:none}.login-topline{margin-bottom:23px;padding-bottom:13px;font-size:12px}.login-topline>span:last-child{font-size:9px}.login-form h2{font-size:29px}.login-form>p{font-size:13px}.login-form form{margin-top:25px}.login-form input{font-size:14px;min-height:49px}.login-submit{min-height:50px}.login-help{font-size:12px!important}.login-panel>footer{font-size:10px;margin-top:29px;line-height:1.8;width:100%;justify-content:space-between;gap:9px}.demo-access-trigger small{font-size:10px!important}
+  .patient-shell .page-content{padding-top:17px}.patient-shell .topbar{height:auto;min-height:73px;padding-top:12px;padding-bottom:12px}.patient-shell .topbar .brand{font-size:17px}.patient-nav button{font-size:12px;min-height:40px}.patient-hero{border-radius:17px}.hero-copy h1{font-size:27px}.hero-copy>p:not(.eyebrow){font-size:13px}.hero-copy .btn{min-height:44px}.next-visit .big-date{font-size:27px}.patient-plan strong{font-size:14px}.patient-plan p{font-size:12px}.patient-bottom{display:flex;flex-direction:column;gap:0}.balance-card{order:-1;width:100%}.balance-card strong{font-size:28px}.care-story h2{font-size:22px}.care-story p:not(.eyebrow){font-size:12px}
+}
+@media(max-width:760px){.login-panel>footer{position:static;left:auto;right:auto;bottom:auto;flex-wrap:wrap}.login-quote h1 br{display:initial}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{.workspace-welcome,.work-shortcuts,.sidebar,.topbar,.page-footer{display:none!important}.workspace{margin:0;width:100%}.page-content{padding:0}.panel{box-shadow:none;border-radius:0}.balance-card{background:white;color:#222}.balance-card strong,.balance-card h2,.balance-card small{color:#222}}

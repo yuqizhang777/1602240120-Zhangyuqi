@@ -1,0 +1,13 @@
+[
+  {
+    "old_id": "OLD-P-001",
+    "name": "导入演示患者",
+    "birth_date": "1996-04-12",
+    "phone": "13800009999",
+    "address": "课程演示地址",
+    "email": "patient@example.test",
+    "emergency_name": "家属",
+    "emergency_phone": "13900009999",
+    "clinic_id": 1
+  }
+]

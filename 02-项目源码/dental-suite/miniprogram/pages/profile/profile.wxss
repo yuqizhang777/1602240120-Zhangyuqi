@@ -1,0 +1,1 @@
+.profile-card{background:#e4eff0;border-color:#cedfe3}.menu-card{padding:8rpx 28rpx}.menu-card button{display:flex;justify-content:space-between;align-items:center;padding:26rpx 0;border-bottom:1rpx solid #e7edec;font-size:28rpx;text-align:left}.menu-card button:last-child{border:0}.menu-card button text{font-size:22rpx;color:#7d949d;margin-left:18rpx}

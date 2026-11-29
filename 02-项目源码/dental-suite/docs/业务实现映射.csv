@@ -1,0 +1,49 @@
+﻿用例,名称,模块,实现入口,本版范围说明
+UC01,建立与更新患者档案,M01,patient.save,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC02,登记与核实过敏信息,M01,patient.allergies,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC03,复核与归并重复患者,M01,patient.merge,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC04,调阅患者历史与授权监护人,M01,patient / visit detail; access.grant/revoke,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC05,维护医生资料与核验资质,M02,doctor.save; qualification.save,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC06,发布治疗目录与价格版本,M02,service.save; price.request; approval.decide,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC07,发布门店资源与出诊安排,M03,clinic.save; room.save; schedule.create,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC08,协调停诊和排班变更,M03,schedule.disable; coordination tasks,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC09,受理预约申请,M04,appointment.request,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC10,确认就诊预约,M04,appointment.confirm,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC11,办理关联改约,M04,appointment.reschedule,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC12,取消预约与核实未到诊,M04,appointment.result/correct,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC13,登记到诊与现场接诊,M04/M05,appointment.arrive/walkin/correct,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC14,接诊并核实临床基础信息,M05,visit.start; patient.allergies,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC15,制定与发布备选治疗方案,M06,plan.publish; alternative_group,无价格项目须先核价；尚无待定估价行。
+UC16,记录方案接受与患者确认,M06,plan.decide,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC17,变更、暂停或中止疗程,M06,plan.revise/state,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC18,办理跨店转诊与责任交接,M06,transfer.request/decide,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC19,记录牙位、治疗草稿与新增项目,M07,visit.draft/extend; visit_event,FDI牙位、新增项目沟通及延时资源校验已实现；独立牙面图仍待增强。
+UC20,确认诊疗并提交结算,M07,visit.confirm,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC21,补充和更正已确认病历,M07,visit.amend; approval.decide,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC22,提交并确认加工委托,M08,lab.create; lab.transition,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC23,跟踪加工、验收与返工,M08,lab.transition; coordination tasks,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC24,出具或重出结算单,M09,invoice.issue,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC25,申请与审批费用优惠,M09,discount.request; approval.decide; discount.reverse_request,减免及独立冲回均保留审批与账单版本。
+UC26,核准已出单费用更正,M09,fee.request; visit.amend; invoice versions,已有减免超过更正后金额时，先通过独立冲回审批处理，再更正和重出单。
+UC27,登记并核验预收款,M10,payment.record/verify (deposit),已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC28,登记并核验就诊收款,M10,payment.record/verify (receipt),已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC29,将预收余额抵扣结算,M10,payment.allocate/release,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC30,安排分期与跟进欠款,M10,installment.request; arrears tasks,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC31,申请、审批与执行退款,M10,refund.request/decide/execute,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC32,核实耗材与加工成本,M11,material.receive/use; cost.record/verify,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC33,登记运营费用并分摊,M11,cost.record/allocate,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC34,核对日结和异常资金,M10/M15,reports/daily; daily.close,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC35,核算季度业绩与激励基金,M12,reports/quarter; coverage.confirm/zero; quarter.submit/approve,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC36,安排计划复诊与到期任务,M13,task.create; plan stages,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC37,跟进随访与升级异常反馈,M13,task.contact/feedback,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC38,处理服务投诉与争议,M14,complaint.create/resolve,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC39,分派待办、通知与交班,M14,task.assign/notify/resolve,通知是实际人工联系留痕，未对接自动短信/微信。
+UC40,分析经营指标并追溯来源,M15,reports/metrics; reports/daily; export/quarter,门店/总部经营口径及季度导出已实现；医生个人经营报表、多维图形下钻尚待增强。
+UC41,管理账号、岗位和临时授权,M16,account.create/scope/enabled/reset; access.grant/revoke,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC42,维护规则、字典与参数版本,M16,setting.request; approval.decide,常用资源、价格、时间参数已实现；不提供任意修改财务公式与安全不变式的开关。
+UC43,归档与调阅业务附件,M16,attachments upload/list/download,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC44,执行备份、验证与恢复切换,M16,backups; restore-copy; restore_data.py,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC45,预检并导入旧数据,M16,import.preview/commit,本版只迁移患者基础档案；旧病历、账单、收退款流水未实现批量迁移。
+UC46,使用患者服务入口,M01/M04/M06/M13,patient portal and ownership checks,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC47,重述已关账季度与处理分配决定,M12,quarter.submit/approve; distribution.record,已实现本地业务主流程；以自动测试与人工验收证据为准。
+UC48,核实实际出诊工时,M03/M11,workhour.submit/confirm,已实现本地业务主流程；以自动测试与人工验收证据为准。
